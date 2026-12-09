@@ -1,3 +1,15 @@
+rpi-sb-provisioner (2.4.0~pre20261208+pytronic1) unstable; urgency=medium
+
+  * Pytronic build of upstream main 3f8afb37 (08.12.2026), branch "pytronic"
+    of github.com/alxch/rpi-sb-provisioner, one local change:
+  * read_board_mfg_version: skip the separate manufacture-version pass when
+    PYTRONIC_SKIP_MFG_PASS=1 is set in /etc/rpi-sb-provisioner/config. On a
+    Pi 5 that pass reboots the board into the bootloader's RPIBOOT, where
+    recovery.bin never runs, so the key and EEPROM pass that follows writes
+    nothing (upstream issue #386). Unset, the behaviour is upstream's.
+
+ -- Pytronic <6664925+alxch@users.noreply.github.com>  Tue, 08 Dec 2026 23:59:00 +0000
+
 rpi-sb-provisioner (2.4.0) unstable; urgency=high
 
   * UPGRADING FROM 2.3: the web UI now needs signing in, so check these

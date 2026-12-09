@@ -1154,6 +1154,14 @@ read_board_mfg_version() {
         fi
     fi
     # The same recovery code and support files, with nothing to write.
+    # Pytronic (09.12, HC120): the separate pass reboots a Pi 5 into the bootloader RPIBOOT
+    # (set_reboot_order=0x3), where the bootloader asks for pieeprom.upd and OS files and never
+    # runs recovery.bin, so the key-and-EEPROM pass that follows writes nothing. Skip it; the
+    # key pass metadata still records MFG_VER. Our bootloader image is always the newest one.
+    if [ "${PYTRONIC_SKIP_MFG_PASS:-0}" = 1 ]; then
+        log "Skipping the separate manufacture-version pass (Pytronic): it would leave the board in bootloader RPIBOOT, where recovery.bin does not run"
+        return 0
+    fi
     _mv_dir=$(mktemp -d "${RPI_SB_WORKDIR}/mfg-version.XXXXXX")
     for _mv_f in "$1"/*; do
         case "$(basename "${_mv_f}")" in
